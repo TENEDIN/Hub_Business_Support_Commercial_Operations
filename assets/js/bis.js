@@ -94,6 +94,13 @@ window.HUB = {
             "https://app.powerbi.com/groups/me/reports/719abaec-9de1-45c7-b5b9-2d11ca8053eb/ReportSection?experience=power-bi",
           preview: "assets/img/bis/contratos-form-lote.webp",
         },
+        {
+          nome: "Aprovação de Período Fiscal",
+          descricao: "Solicitação, consulta e aprovação de abertura de períodos fiscais.",
+          link:
+            "https://apps.powerapps.com/play/e/default-2f55bf32-42d4-44b3-a8c2-930ac8b182b2/a/d828414f-cdbf-4c0c-aead-f420c093f6db?tenantId=2f55bf32-42d4-44b3-a8c2-930ac8b182b2&hint=14c730d0-9560-4680-9742-c0af5c80b828&sourcetime=1794592879102",
+          preview: "assets/img/bis/aprovacao-periodo-fiscal.webp",
+        },
       ],
     },
     {

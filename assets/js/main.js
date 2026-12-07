@@ -35,10 +35,12 @@
       var mini = b.preview
         ? '<span class="bi-mini"><img src="' + b.preview + '" alt="" loading="lazy"></span>'
         : "";
+      var destino = /powerapps\.com/i.test(b.link) ? "Power Apps" : "Power BI";
       return (
         '<li class="bi"><a href="' + esc(b.link) + '" target="_blank" rel="noopener"' +
         (b.preview ? ' data-previa="' + b.preview + '"' : "") +
-        ' aria-label="Abrir ' + esc(b.nome) + ' no Power BI (nova aba)">' +
+        ' data-destino="' + destino + '"' +
+        ' aria-label="Abrir ' + esc(b.nome) + ' no ' + destino + ' (nova aba)">' +
         '<span class="bi-texto"><h3>' + esc(b.nome) + "</h3><p>" + esc(b.descricao) + "</p></span>" +
         '<span class="seta">' + seta + "</span>" + mini + "</a></li>"
       );
@@ -118,6 +120,7 @@
   var pImg = prev.querySelector("img");
   pImg.addEventListener("load", function () { pImg.classList.remove("troca"); });
   var _x, pNome = prev.querySelector(".previa-rodape span");
+  var pDestino = prev.querySelector(".previa-rodape span:last-child");
 
   var mx = 0, my = 0, x = 0, y = 0, inc = 0, ativo = false, rodando = false;
   function loop() {
@@ -145,6 +148,7 @@
         } else pImg.src = a.dataset.previa;
       }
       pNome.textContent = a.querySelector("h3").textContent;
+      pDestino.textContent = "Abre no " + a.dataset.destino;
       prev.style.setProperty("--c", getComputedStyle(sec).getPropertyValue("--c"));
       prev.classList.add("on"); ativo = true;
       if (!rodando) { rodando = true; requestAnimationFrame(loop); }
